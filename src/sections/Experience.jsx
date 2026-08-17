@@ -1,85 +1,86 @@
+import { TiltCard } from "@/components/TiltCard";
+
 const experiences = [
   {
-    period: "2022 — Present",
-    role: "Senior Frontend Engineer",
-    company: "Tech Innovators Inc.",
+    period: "November 2025 — April 2026",
+    role: "Technical Intern, Systems & Infrastructure Support",
+    company: "Computer Revolution Africa Group (CRA)",
     description:
-      "Leading frontend architecture for a suite of fintech products. Implemented micro-frontend architecture, reduced bundle size by 40%, and mentored a team of 5 developers.",
-    technologies: ["React", "TypeScript", "Next.js", "GraphQL"],
-    current: true,
+      "Supported enterprise solution deployments by reviewing design documents and scopes of work, and maintained documentation covering system configurations and changes. Managed the end-to-end support ticket lifecycle — logging, tracking, resolution, and stakeholder follow-up — with daily and weekly progress reporting.",
+    technologies: ["Enterprise Systems", "Documentation", "Helpdesk Support"],
   },
   {
-    period: "2020 — 2022",
-    role: "Frontend Engineer",
-    company: "Digital Solutions Co.",
+    period: "April 2026",
+    role: "Cloud & Network Security — Distinction",
+    company: "Cyber Shujaa",
     description:
-      "Built and maintained multiple React applications for enterprise clients. Introduced automated testing practices that improved code coverage to 85%.",
-    technologies: ["React", "Redux", "Jest", "Cypress"],
-    current: false,
+      "Completed a cybersecurity training and placement program covering cloud and network security, conducted by USIU-Africa, Serianu Ltd, and the Kenya Bankers Association.",
+    technologies: ["Cloud Security", "Network Security"],
   },
   {
-    period: "2019 — 2020",
-    role: "Junior Developer",
-    company: "StartUp Labs",
+    period: "November 2025",
+    role: "Software Engineering",
+    company: "Moringa School",
     description:
-      "Contributed to the development of a SaaS platform from MVP to production. Collaborated with designers to implement pixel-perfect UI components.",
-    technologies: ["React", "Node.js", "MongoDB", "AWS"],
-    current: false,
+      "Completed an intensive Software Engineering course covering both back-end and front-end programming technologies, with content delivered in partnership with Flatiron School.",
+    technologies: ["React", "Node.js", "Full-Stack"],
   },
   {
-    period: "2018 — 2019",
-    role: "Freelance Developer",
-    company: "Self-Employed",
+    period: "May — September 2024",
+    role: "IT Intern",
+    company: "Ministry of ICT — State Dept. for Broadcasting & Telecommunications",
     description:
-      "Delivered custom web solutions for small businesses and startups. Built 15+ websites and applications, handling everything from design to deployment.",
-    technologies: ["JavaScript", "PHP", "WordPress", "MySQL"],
-    current: false,
+      "Carried out network troubleshooting, software installation and configuration, and hands-on end-user support across the ICT Department. Built automation scripts that cut 15 hours of manual data processing a month and lifted data retrieval performance by 30% for 200+ government staff.",
+    technologies: ["Network Troubleshooting", "IT Support", "Automation"],
+  },
+  {
+    period: "July 2024",
+    role: "Web Development Boot Camp",
+    company: "eMobilis Technology Training Institute",
+    description:
+      "Completed a website development boot camp program, a scholarship fully funded by the Mastercard Foundation.",
+    technologies: ["Web Development", "HTML/CSS"],
+  },
+  {
+    period: "2021 — 2024",
+    role: "BSc. Information Technology — Second Class Honours",
+    company: "Zetech University",
+    description:
+      "Completed a Bachelor's degree in Information Technology, building a foundation across systems, networking, and software development.",
+    technologies: ["IT Fundamentals", "Networking", "Systems"],
   },
 ];
 
 export const Experience = () => {
   return (
-    <section id="experience" className="py-32 relative overflow-hidden">
-      <div
-        className="absolute top-1/2 left-1/4 w-96
-       h-96 bg-primary/5 rounded-full blur-3xl -translate-y-1/2"
-      />
+    <section
+      id="experience"
+      className="section-alt py-32 relative overflow-hidden"
+    >
+      <div className="absolute top-1/2 left-1/4 w-96 h-96 bg-primary/5 rounded-full blur-3xl -translate-y-1/2" />
 
       <div className="container mx-auto px-6 relative z-10">
         {/* Section Header */}
         <div className="max-w-3xl mb-16">
-          <span
-            className="text-secondary-foreground text-sm
-           font-medium tracking-wider uppercase animate-fade-in"
-          >
+          <span className="text-secondary-foreground text-sm font-medium tracking-wider uppercase animate-fade-in">
             Career Journey
           </span>
-          <h2
-            className="text-4xl md:text-5xl font-bold
-           mt-4 mb-6 animate-fade-in animation-delay-100
-            text-secondary-foreground"
-          >
+          <h2 className="text-4xl md:text-5xl font-bold mt-4 mb-6 animate-fade-in animation-delay-100 text-secondary-foreground">
             Experience that{" "}
             <span className="font-serif italic font-normal text-white">
-              {" "}
-              speaks volumes.
+              builds trust.
             </span>
           </h2>
-
-          <p
-            className="text-muted-foreground
-           animate-fade-in animation-delay-200"
-          >
-            A timeline of my professional growth, from curious beginner to
-            senior engineer leading teams and building products at scale.
+          <p className="text-muted-foreground animate-fade-in animation-delay-200">
+            From hands-on IT support to full-stack software engineering — a
+            path built on practical problem-solving and continuous learning.
           </p>
         </div>
 
         {/* Timeline */}
         <div className="relative">
-          <div className="timeline-glow absolute left-0 md:left-1/2 top-0 bottom-0 w-[2px] bg-gradient-to-b from-primary/70 via-primary/30 to-transparent md:-translate-x-1/2 shadow-[0_0_25px_rgba(32,178,166,0.8)]" />
+          <div className="timeline-glow absolute left-0 md:left-1/2 top-0 bottom-0 w-[2px] bg-gradient-to-b from-primary/70 via-primary/30 to-transparent md:-translate-x-1/2" />
 
-          {/* Experience Items */}
           <div className="space-y-12">
             {experiences.map((exp, idx) => (
               <div
@@ -88,11 +89,7 @@ export const Experience = () => {
                 style={{ animationDelay: `${(idx + 1) * 150}ms` }}
               >
                 {/* Timeline Dot */}
-                <div className="absolute left-0 md:left-1/2 top-0 w-3 h-3 bg-primary rounded-full -translate-x-1/2 ring-4 ring-background z-10">
-                  {exp.current && (
-                    <span className="absolute inset-0 rounded-full bg-primary animate-ping opacity-75" />
-                  )}
-                </div>
+                <div className="absolute left-0 md:left-1/2 top-0 w-3 h-3 bg-primary rounded-full -translate-x-1/2 ring-4 ring-background z-10" />
 
                 {/* Content */}
                 <div
@@ -102,8 +99,9 @@ export const Experience = () => {
                       : "md:col-start-2 md:pl-16"
                   }`}
                 >
-                  <div
-                    className={`glass p-6 rounded-2xl border border-primary/30 hover:border-primary/50 transition-all duration-500`}
+                  <TiltCard
+                    maxTilt={4}
+                    className="glass shine-card p-6 rounded-2xl border border-primary/30 hover:border-primary/50 transition-colors duration-500"
                   >
                     <span className="text-sm text-primary font-medium">
                       {exp.period}
@@ -127,7 +125,7 @@ export const Experience = () => {
                         </span>
                       ))}
                     </div>
-                  </div>
+                  </TiltCard>
                 </div>
               </div>
             ))}

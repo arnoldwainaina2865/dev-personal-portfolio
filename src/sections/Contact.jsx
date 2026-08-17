@@ -7,6 +7,7 @@ import {
   AlertCircle,
 } from "lucide-react";
 import { Button } from "@/components/Button";
+import { TiltCard } from "@/components/TiltCard";
 import { useState } from "react";
 import emailjs from "@emailjs/browser";
 
@@ -14,19 +15,19 @@ const contactInfo = [
   {
     icon: Mail,
     label: "Email",
-    value: "pedro@example.com",
-    href: "mailto:pedro@example.com",
+    value: "arnoldwainaina766@gmail.com",
+    href: "mailto:arnoldwainaina766@gmail.com",
   },
   {
     icon: Phone,
     label: "Phone",
-    value: "+1 (555) 123-4567",
-    href: "tel:+15551234567",
+    value: "+254 799 377 641",
+    href: "tel:+254799377641",
   },
   {
     icon: MapPin,
     label: "Location",
-    value: "San Francisco, CA",
+    value: "Nairobi, Kenya",
     href: "#",
   },
 ];
@@ -76,20 +77,22 @@ export const Contact = () => {
       });
       setFormData({ name: "", email: "", message: "" });
     } catch (err) {
-      console.error("EmailJS error:", error);
+      console.error("EmailJS error:", err);
       setSubmitStatus({
         type: "error",
         message:
-          error.text || "Failed to send message. Please try again later.",
+          err.text || "Failed to send message. Please try again later.",
       });
     } finally {
       setIsLoading(false);
     }
   };
   return (
-    <section id="contact" className="py-32 relative overflow-hidden">
+    <section
+      id="contact"
+      className="section-spotlight py-32 relative overflow-hidden"
+    >
       <div className="absolute top-0 left-0 w-full h-full">
-        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/5 rounded-full blur-3xl" />
         <div className="absolute bottom-1/4 right-1/4 w-64 h-64 bg-highlight/5 rounded-full blur-3xl" />
       </div>
 
@@ -112,7 +115,7 @@ export const Contact = () => {
         </div>
 
         <div className="grid lg:grid-cols-2 gap-12 max-w-5xl mx-auto">
-          <div className="glass p-8 rounded-3xl border border-primary/30 animate-fade-in animation-delay-300">
+          <div className="glass shine-card p-8 rounded-3xl border border-primary/30 animate-fade-in animation-delay-300">
             <form className="space-y-6" onSubmit={handleSubmit}>
               <div>
                 <label
@@ -210,7 +213,7 @@ export const Contact = () => {
 
           {/* Contact Info */}
           <div className="space-y-6 animate-fade-in animation-delay-400">
-            <div className="glass rounded-3xl p-8">
+            <TiltCard maxTilt={4} className="glass shine-card rounded-3xl p-8">
               <h3 className="text-xl font-semibold mb-6">
                 Contact Information
               </h3>
@@ -233,10 +236,13 @@ export const Contact = () => {
                   </a>
                 ))}
               </div>
-            </div>
+            </TiltCard>
 
             {/* Availability Card */}
-            <div className="glass rounded-3xl p-8 border border-primary/30">
+            <TiltCard
+              maxTilt={4}
+              className="glass shine-card rounded-3xl p-8 border border-primary/30"
+            >
               <div className="flex items-center gap-3 mb-4">
                 <span className="w-3 h-3 bg-green-500 rounded-full animate-pulse" />
                 <span className="font-medium">Currently Available</span>
@@ -246,7 +252,7 @@ export const Contact = () => {
                 Whether you need a full-time engineer or a freelance consultant,
                 let's talk!
               </p>
-            </div>
+            </TiltCard>
           </div>
         </div>
       </div>

@@ -1,5 +1,6 @@
 import { ArrowUpRight, Github } from "lucide-react";
 import { AnimatedBorderButton } from "@/components/AnimatedBorderButton";
+import { TiltCard } from "@/components/TiltCard";
 const projects = [
   {
     title: "Fintech Dashboard",
@@ -65,70 +66,63 @@ export const Projects = () => {
         </div>
 
         {/* Projects Grid */}
-        <div className="grid md:grid-cols-2 gap-8">
+        <div className="grid md:grid-cols-2 gap-6">
           {projects.map((project, idx) => (
-            <div
+            <TiltCard
               key={idx}
-              className="group glass rounded-2xl overflow-hidden animate-fade-in md:row-span-1"
+              maxTilt={5}
+              className={`group shine-card rounded-3xl overflow-hidden animate-fade-in flex flex-col ${
+                idx % 2 === 0 ? "bg-card border border-border" : "bg-surface"
+              }`}
               style={{ animationDelay: `${(idx + 1) * 100}ms` }}
             >
-              {/* Image */}
-              <div className="relative overflow-hidden aspect-video">
-                <img
-                  src={project.image}
-                  alt={project.title}
-                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-                />
-                <div
-                  className="absolute inset-0 
-                bg-gradient-to-t from-card via-card/50
-                 to-transparent opacity-60"
-                />
-                {/* Overlay Links */}
-                <div className="absolute inset-0 flex items-center justify-center gap-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                  <a
-                    href={project.link}
-                    className="p-3 rounded-full glass hover:bg-primary hover:text-primary-foreground transition-all"
-                  >
-                    <ArrowUpRight className="w-5 h-5" />
-                  </a>
-                  <a
-                    href={project.github}
-                    className="p-3 rounded-full glass hover:bg-primary hover:text-primary-foreground transition-all"
-                  >
-                    <Github className="w-5 h-5" />
-                  </a>
-                </div>
-              </div>
-
               {/* Content */}
-              <div className="p-6 space-y-4">
-                <div className="flex items-start justify-between">
-                  <h3 className="text-xl font-semibold group-hover:text-primary transition-colors">
-                    {project.title}
-                  </h3>
-                  <ArrowUpRight
-                    className="w-5 h-5 
-                  text-muted-foreground group-hover:text-primary
-                   group-hover:translate-x-1 
-                   group-hover:-translate-y-1 transition-all"
-                  />
-                </div>
-                <p className="text-muted-foreground text-sm">
+              <div className="p-8 md:p-10 text-center space-y-3">
+                <h3 className="text-2xl md:text-3xl font-bold group-hover:text-primary transition-colors">
+                  {project.title}
+                </h3>
+                <p className="text-muted-foreground text-sm max-w-sm mx-auto">
                   {project.description}
                 </p>
-                <div className="flex flex-wrap gap-2">
+                <div className="flex flex-wrap justify-center gap-2 pt-1">
                   {project.tags.map((tag, tagIdx) => (
                     <span
                       key={tagIdx}
-                      className="px-4 py-1.5 rounded-full bg-surface text-xs font-medium border border-border/50 text-muted-foreground hover:border-primary/50 hover:text-primary transition-all duration-300"
+                      className="px-4 py-1.5 rounded-full bg-surface text-xs font-medium border border-border/50 text-muted-foreground group-hover:border-primary/50 group-hover:text-primary transition-all duration-300"
                     >
                       {tag}
                     </span>
                   ))}
                 </div>
+                <div className="flex items-center justify-center gap-3 pt-3">
+                  <a
+                    href={project.link}
+                    className="inline-flex items-center gap-1.5 px-5 py-2 rounded-full bg-primary text-primary-foreground text-sm font-medium hover:bg-[var(--color-primary-hover)] transition-all"
+                  >
+                    View Project
+                    <ArrowUpRight className="w-4 h-4" />
+                  </a>
+                  <a
+                    href={project.github}
+                    aria-label={`${project.title} on GitHub`}
+                    className="p-2.5 rounded-full glass hover:bg-primary/10 hover:text-primary transition-all"
+                  >
+                    <Github className="w-4 h-4" />
+                  </a>
+                </div>
               </div>
-            </div>
+
+              {/* Image */}
+              <div className="relative overflow-hidden mt-auto px-6 pb-6 md:px-8 md:pb-8">
+                <div className="relative overflow-hidden rounded-2xl aspect-video ring-1 ring-border/50">
+                  <img
+                    src={project.image}
+                    alt={project.title}
+                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+                </div>
+              </div>
+            </TiltCard>
           ))}
         </div>
 

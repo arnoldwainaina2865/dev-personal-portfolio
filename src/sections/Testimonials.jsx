@@ -1,38 +1,21 @@
 import { ChevronLeft, ChevronRight, Quote } from "lucide-react";
 import { useState } from "react";
+import { TiltCard } from "@/components/TiltCard";
 
 const testimonials = [
   {
     quote:
-      "Pedro is one of the most talented engineers I've worked with. His attention to detail and ability to translate complex requirements into elegant solutions is remarkable.",
-    author: "Sarah Chen",
-    role: "CTO, Tech Innovators Inc.",
-    avatar:
-      "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop",
+      "He quickly adapted to the work environment and fully familiarized himself with standard operating procedures. His ability to swiftly identify and tackle ICT problems has been displayed by his strategic thinking and problem-solving capabilities — he exhibited real commitment to learning and the drive to always try and solve ICT problems.",
+    author: "Scott Kariuki",
+    role: "Senior ICT Officer, Ministry of ICT",
+    initials: "SK",
   },
   {
     quote:
-      "Working with Pedro was a game-changer for our project. He delivered ahead of schedule with code quality that set a new standard for our team.",
-    author: "Michael Rodriguez",
-    role: "Product Manager, Digital Solutions",
-    avatar:
-      "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&h=100&fit=crop",
-  },
-  {
-    quote:
-      "Pedro's expertise in React and TypeScript helped us rebuild our entire frontend in record time. His architectural decisions continue to pay dividends.",
-    author: "Emily Watson",
-    role: "Engineering Lead, StartUp Labs",
-    avatar:
-      "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&h=100&fit=crop",
-  },
-  {
-    quote:
-      "Not only is Pedro technically brilliant, but he's also a fantastic communicator and team player. He elevated everyone around him.",
-    author: "David Kim",
-    role: "CEO, Innovation Hub",
-    avatar:
-      "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop",
+      "He demonstrated a strong work ethic, professionalism, and a genuine willingness to learn. We were particularly impressed by his technical proficiency, both in independent tasks and collaborative settings. He was organized, efficient, and willing to do whatever was needed to get a task finished — a highly motivated and collaborative team member.",
+    author: "Nancy Mutheu",
+    role: "HR Manager, Computer Revolution Africa Group",
+    initials: "NM",
   },
 ];
 
@@ -90,7 +73,10 @@ export const Testimonials = () => {
         <div className="max-w-4xl mx-auto">
           <div className="relative">
             {/* Main Testimonial */}
-            <div className="glass p-8 rounded-3xl md:p-12 glow-border animate-fade-in animation-delay-200">
+            <TiltCard
+              maxTilt={4}
+              className="glass shine-card p-8 rounded-3xl md:p-12 glow-border animate-fade-in animation-delay-200"
+            >
               <div className="absolute -top-4 left-8 w-12 h-12 rounded-full bg-primary flex items-center justify-center">
                 <Quote className="w-6 h-6 text-primary-foreground" />
               </div>
@@ -100,11 +86,9 @@ export const Testimonials = () => {
               </blockquote>
 
               <div className="flex items-center gap-4">
-                <img
-                  src={testimonials[activeIdx].avatar}
-                  alt={testimonials[activeIdx].author}
-                  className="w-14 h-14 rounded-full object-cover ring-2 ring-primary/20"
-                />
+                <div className="w-14 h-14 rounded-full bg-primary/10 ring-2 ring-primary/20 flex items-center justify-center text-primary font-semibold">
+                  {testimonials[activeIdx].initials}
+                </div>
                 <div>
                   <div className="font-semibold">
                     {testimonials[activeIdx].author}
@@ -114,7 +98,7 @@ export const Testimonials = () => {
                   </div>
                 </div>
               </div>
-            </div>
+            </TiltCard>
 
             {/* Testimonials Navigation */}
             <div className="flex items-center justify-center gap-4 mt-8">
@@ -128,6 +112,7 @@ export const Testimonials = () => {
               <div className="flex gap-2">
                 {testimonials.map((_, idx) => (
                   <button
+                    key={idx}
                     onClick={() => setActiveIdx(idx)}
                     className={`w-2 h-2 rounded-full transition-all duration-300 ${
                       idx === activeIdx
